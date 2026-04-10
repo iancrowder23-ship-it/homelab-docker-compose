@@ -1,0 +1,29 @@
+# /opt/docker/jellyfin/docker-compose.yml
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    environment:
+      TZ: "America/New_York"
+      # JELLYFIN_PublishedServerUrl tells clients the correct external URL
+      # when Jellyfin is behind a reverse proxy — very important for
+      # mobile apps and the desktop player to connect correctly
+      JELLYFIN_PublishedServerUrl: "https://jellyfin.yourdomain.com"
+    volumes:
+      # Config and cache stay in your managed directory
+      - ./config:/config
+      - ./cache:/cache
+      # Media is mapped read-only — Jellyfin only needs to read your files,
+      # not write to them, so :ro is a good security practice
+      - /your/media/path:/media:ro
+    ports:
+      # Same as Vaultwarden — bind to localhost only so all
+      # external access is forced through NPM
+      - '127.0.0.1:8096:8096'
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

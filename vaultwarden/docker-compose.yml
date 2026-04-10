@@ -1,0 +1,20 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://vault.yourdomain.com"   # Change to your actual domain
+      SIGNUPS_ALLOWED: "false"                  # Disable after creating your account
+      ADMIN_TOKEN: ""                           # Run: openssl rand -base64 48
+      LOG_LEVEL: "warn"
+      WEBSOCKET_ENABLED: "true"
+    volumes:
+      - ./vw-data:/data
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: npm_proxy   # Match whatever network your NPM container is on

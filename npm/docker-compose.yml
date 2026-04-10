@@ -1,0 +1,11 @@
+services:
+  npm:
+    image: 'jc21/nginx-proxy-manager:latest'
+    security_opt:
+      - apparmor=unconfined
+    ...
+  db:
+    image: 'jc21/mariadb-aria:latest'
+    security_opt:
+      - apparmor=unconfined
+    ...
